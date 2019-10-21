@@ -13,6 +13,7 @@
 
 [https://devx.kr/Apps/GotGan/{API명}](https://devx.kr/Apps/GotGan/test.php)
 
+---
 # test.php
 
 서버 연결 테스트 지원 API  
