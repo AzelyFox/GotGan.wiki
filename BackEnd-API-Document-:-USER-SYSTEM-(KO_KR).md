@@ -51,20 +51,15 @@ REQUEST 로 ```value``` 값을 받지 못하였을 시 반환한다.
 
 ## REQUEST
 
-```user_id (string) [반 필수 인자]```  
+```user_id (string) [필수 인자]```  
 유저가 로그인할 아이디를 의미한다.  
-이 값이 없을 경우 ```user_sid``` 는 필수이다.  
 
 ```user_pw (string) [필수 인자]```  
 유저가 로그인할 비밀번호를 의미한다.  
 
-```user_sid (string) [반 필수 인자]```  
-유저가 로그인할 학번을 의미한다.  
-이 값이 없을 경우 ```user_id``` 는 필수이다.  
-
 ```session (string) [선택 인자]```  
 세션을 통해 자동 로그인 시 사용된다.  
-이 경우 ```user_id```, ```user_sid```,```user_pw``` 는 불필요하다.  
+이 경우 ```user_id```, ```user_pw``` 는 불필요하다.  
 
 ```user_uuid (string) [선택 인자]```  
 유저의 기기 FCM 토큰값을 의미한다.  
@@ -128,7 +123,7 @@ REQUEST 로 ```value``` 값을 받지 못하였을 시 반환한다.
 형식은 ```yyyy-MM-dd HH:mm:ss```이다.  
 
 ## 유의사항
-로그인 방식이 ```user_id```+```user_pw``` , ```user_sid```+```user_pw``` , ```session``` 세 종류임에 유의.  
+로그인 방식이 ```user_id```+```user_pw``` , ```session``` 두 종류임에 유의.  
 다만 추후 논의 후 간소화 여지 있음.  
 
 ---
@@ -149,7 +144,6 @@ REQUEST 로 ```value``` 값을 받지 못하였을 시 반환한다.
 
 ```user_id (string) [필수 인자]```  
 유저의 아이디를 의미한다.  
-학번으로 로그인 예정이라도 ```user_id```는 필수로 존재해야한다.  
 
 ```user_pw (string) [필수 인자]```  
 유저의 비밀번호를 의미한다.  
