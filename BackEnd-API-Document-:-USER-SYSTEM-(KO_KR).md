@@ -283,6 +283,109 @@ string 인코딩은 UTF-8 을 기본으로 한다.
 ```result```가 0 이 아니면 해당 원인을 알려준다.  
 
 ---
+# user\_list.php
+
+유저 정보 목록 API  
+
+## 사용처
+
+사용자가 자신의 정보를 확인  
+관리자가 모든 유저 리스트 확인  
+
+## REQUEST
+
+```session (string) [필수 인자]```  
+세션 유저가 사용자 등급일 경우 자기 자신만 조회가 가능하다.  
+
+```user_index (int) [선택 인자]```  
+검색할 유저의 인덱스를 의미한다.  
+만일 사용자 등급 세션으로 다른 유저 인덱스를 요청하면 거부된다.  
+
+```user_group (int) [선택 인자]```  
+검색할 유저에 그룹 필터를 적용한다.  
+
+## RESULT : JSON OBJECT
+
+```result (int) [반환 보장]```  
+처리 결과 코드를 의미한다.  
+0 : 성공  
+-1 : REQEUST 인자 에러  
+-2 : 서버 동작 에러  
+-3 : 유저 권한 없음  
+-4 : 유저 그룹 삭제 실패  
+
+```error (string) [반환 보장]```  
+```result```가 0 이 아니면 해당 원인을 알려준다.  
+
+```users (JSONArray) [성공 시 반환 보장]```  
+유저 목록을 의미한다.  
+아래 상세 설명 참고.  
+
+```groups (JSONArray) [조건부 반환 보장]```  
+유저 그룹 목록을 의미한다.  
+관리자 등급 세션에서 요청했을 때만 반환된다.  
+아래 상세 설명 참고.  
+
+### users : JSON Array
+
+```users```는 이하 값들로 이루어진 JSONObject 의 Array 이다.  
+
+```user_index (int) [반환 보장]```  
+유저의 인덱스를 의미한다.  
+
+```user_id (string) [반환 보장]```  
+유저의 아이디를 의미한다.  
+
+```user_level (int) [반환 보장]```  
+유저의 계정 등급을 의미한다.  
+0 : 일반 사용자  
+1 : 관리자  
+2 : 최고 관리자  
+
+```user_name (string) [반환 보장]```  
+유저의 이름을 의미한다.  
+
+```user_sid (string) [NULL 가능성 있음]```  
+유저의 학번을 의미한다.  
+
+```user_block (int) [NULL 가능성 있음]```  
+유저의 남은 정지 일수를 의미한다.  
+
+```user_uuid (string) [NULL 가능성 있음]```  
+유저의 스마트폰 FCM 토큰 값을 의미한다.  
+
+```user_group_index (int) [반환 보장]```  
+유저가 속한 그룹 인덱스를 의미한다.  
+
+```user_group_name (string) [반환 보장]```  
+유저가 속한 그룹명을 의미한다.  
+그룹명이 없거나 잘못된 그룹 인덱스일 시 빈값이 반환된다.  
+
+```user_email (string) [NULL 가능성 있음]```  
+유저의 이메일을 의미한다.  
+
+```user_phone (string) [NULL 가능성 있음]```  
+유저의 휴대기기 번호를 의미한다.  
+
+```user_created (string) [반환 보장]```  
+유저의 가입 시각을 의미한다.  
+```yyyy-MM-dd HH:mm:ss``` 형식이다.  
+
+### groups : JSON Array
+
+```groups```는 이하 값들로 이루어진 JSONObject 의 Array 이다.  
+
+```group_index (int) [반환 보장]```  
+유저 그룹의 인덱스를 의미한다.  
+
+```group_name (string) [반환 보장]```  
+유저 그룹의 그룹명을 의미한다.  
+
+## 유의사항
+
+```session```의 권한이 사용자일 경우 ```user_index```가 자신이 아니면 거부됨을 유의.  
+
+---
 # user\_group\_add.php
 
 유저 그룹을 추가하는 API  
