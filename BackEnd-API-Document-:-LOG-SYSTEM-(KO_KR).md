@@ -141,6 +141,11 @@ string 인코딩은 UTF-8 을 기본으로 한다.
 
 ```logs (JSONArray) [성공 시 반환 보장]```  
 필터링되어 검색된 로그 목록을 의미한다.  
+아래 상세 설명 참고.  
+
+```types (JSONArray) [성공 시 반환 보장]```  
+로그 타입 목록을 의미한다.  
+아래 상세 설명 참고.  
 
 ### logs : JSON Array
 
@@ -179,9 +184,6 @@ string 인코딩은 UTF-8 을 기본으로 한다.
 ```log_time (string) [반환 보장]```  
 해당 로그가 생성된 시각을 의미한다.  
 yyyy-MM-dd HH:mm:ss 이다.  
-
-```types (JSONArray) [성공 시 반환 보장]```  
-로그 타입 목록을 의미한다.  
 
 ### types : JSON Array
 
