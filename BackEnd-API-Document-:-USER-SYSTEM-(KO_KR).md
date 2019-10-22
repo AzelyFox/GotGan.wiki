@@ -8,6 +8,7 @@
 개발 단계에서는 GET 방식으로 테스트를 위한 접근도 가능하다.  
 모든 RESULT는 JSONObject 로 반환된다.  
 만일 JSONObject로 파싱 시 exception catch 될 경우 서버 에러로 간주한다.  
+string 인코딩은 UTF-8 을 기본으로 한다.  
 
 ## 개발 단계 테스트용 API 주소
 
