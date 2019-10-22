@@ -1,4 +1,4 @@
-# BackEnd API Document : USER SYSTEM (KO\_KR)
+# BackEnd API Document : LOG SYSTEM (KO\_KR)
 
 작성자 : [LimeCake](https://github.com/LIMECAKE)  
 
