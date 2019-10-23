@@ -32,15 +32,15 @@ string 인코딩은 UTF-8 을 기본으로 한다.
 추가할 로그와 관련된 product index.  
 없을 경우 -1로 입력된다.  
 
-```log_user (int) [선택 인자]```
+```log_user (int) [선택 인자]```  
 추가할 로그와 관련된 user index.  
 작업을 수행하는 사람의 user_index 값이 적합하다.  
 
-```log_type (int) [필수 인자]```
+```log_type (int) [필수 인자]```  
 추가할 로그의 타입 index.  
 ```log_type.php``` 에서 참조한 ```log_type_index``` 값이다.  
 
-```log_text (string) [선택 인자]```
+```log_text (string) [선택 인자]```  
 추가할 로그의 optional text.  
 
 ## RESULT : JSON OBJECT
