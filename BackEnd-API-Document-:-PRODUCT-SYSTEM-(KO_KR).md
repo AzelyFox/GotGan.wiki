@@ -301,6 +301,74 @@ string 인코딩은 UTF-8 을 기본으로 한다.
 클라이언트에서 효율적으로 캐싱이 필요하다.  
 
 ---
+# product\_overview.php
+
+물품 현황 개요 API  
+
+## 사용처
+
+대시보드 등에서 물품 그룹별 상태 개수 현황을 요청할 때  
+
+## REQUEST
+
+```session (string) [필수 인자]```  
+세션 인증을 거쳐야 조회가 가능하다.  
+
+## RESULT : JSON OBJECT
+
+```result (int) [반환 보장]```  
+처리 결과 코드를 의미한다.  
+0 : 성공  
+-1 : REQEUST 인자 에러  
+-2 : 서버 동작 에러  
+-3 : 유저 권한 없음  
+-4 : 현황 검색 실패  
+
+```error (string) [반환 보장]```  
+```result```가 0 이 아니면 해당 원인을 알려준다.  
+
+```groups (JSONArray) [성공 시 반환 보장]```  
+물품 그룹의 모든 현황 목록을 의미한다.  
+아래 상세 설명 참고.  
+
+### groups : JSON Array
+
+```groups```는 아래 값들로 이루어진 JSONObject 의 Array 이다.  
+
+```group_index (int) [반환 보장]```  
+물품 그룹의 인덱스를 의미한다.  
+
+```group_name (string) [반환 보장]```  
+물품 그룹의 그룹명을 의미한다.  
+
+```group_rentable (int) [반환 보장]```  
+물품 그룹에 속한 물품들이 며칠동안 대여가 가능한지를 의미한다.  
+
+```group_priority (int) [반환 보장]```  
+물품 그룹의 중요도를 의미한다.  
+
+```group_count_available (int) [NULL 가능성 있음]```  
+물품 그룹에서 현재 사용 가능한 물품 개수를 의미한다.  
+
+```group_count_unavailable (int) [NULL 가능성 있음]```  
+물품 그룹에서 현재 사용 불가능한 물품 개수를 의미한다.  
+고장나거나 수리중인 물품을 포함하지 않는다.  
+
+```group_count_broken (int) [NULL 가능성 있음]```  
+물품 그룹에서 현재 고장난 물품 개수를 의미한다.  
+
+```group_count_repair (int) [NULL 가능성 있음]```  
+물품 그룹에서 현재 수리중인 물품 개수를 의미한다.  
+
+```group_count_rent (int) [NULL 가능성 있음]```  
+물품 그룹에서 현재 대여중인 물품 개수를 의미한다.  
+사용 가능한 물품 개수나 기타 개수들과 완전히 독립적이다.  
+
+## 유의사항
+
+```group_count_available``` 에서 ```group_count_rent```을 차감한 개수가 실제로 사용 가능한 개수이다.  
+
+---
 # product\_group\_add.php
 
 물품 그룹을 추가하는 API  
