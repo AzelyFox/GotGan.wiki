@@ -114,7 +114,7 @@ string 인코딩은 UTF-8 을 기본으로 한다.
 ## REQUEST
 
 ```session (string) [필수 인자]```  
-로그아웃할 세션을 통해 자동 로그인 시 사용된다.  
+로그아웃할 세션을 의미한다.  
 
 ## RESULT : JSON OBJECT
 
