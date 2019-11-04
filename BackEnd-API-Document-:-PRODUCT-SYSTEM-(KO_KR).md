@@ -347,20 +347,20 @@ string 인코딩은 UTF-8 을 기본으로 한다.
 ```group_priority (int) [반환 보장]```  
 물품 그룹의 중요도를 의미한다.  
 
-```group_count_available (int) [NULL 가능성 있음]```  
+```group_count_available (int) [반환 보장]```  
 물품 그룹에서 현재 사용 가능한 물품 개수를 의미한다.  
 
-```group_count_unavailable (int) [NULL 가능성 있음]```  
+```group_count_unavailable (int) [반환 보장]```  
 물품 그룹에서 현재 사용 불가능한 물품 개수를 의미한다.  
 고장나거나 수리중인 물품을 포함하지 않는다.  
 
-```group_count_broken (int) [NULL 가능성 있음]```  
+```group_count_broken (int) [반환 보장]```  
 물품 그룹에서 현재 고장난 물품 개수를 의미한다.  
 
-```group_count_repair (int) [NULL 가능성 있음]```  
+```group_count_repair (int) [반환 보장]```  
 물품 그룹에서 현재 수리중인 물품 개수를 의미한다.  
 
-```group_count_rent (int) [NULL 가능성 있음]```  
+```group_count_rent (int) [반환 보장]```  
 물품 그룹에서 현재 대여중인 물품 개수를 의미한다.  
 사용 가능한 물품 개수나 기타 개수들과 완전히 독립적이다.  
 
