@@ -12,7 +12,7 @@ string 인코딩은 UTF-8 을 기본으로 한다.
 
 ## 개발 단계 테스트용 API 주소
 
-[https://devx.kr/Apps/GotGan/{API명}](https://devx.kr/Apps/GotGan/test.php)
+[https://api.devx.kr/GotGan/v1/{API명}](https://api.devx.kr/GotGan/v1/test.php)
 
 ---
 # rent\_add.php
